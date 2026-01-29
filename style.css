@@ -1,0 +1,815 @@
+/* ===== ملف الأنماط الإضافي لمتجر الحنوش ===== */
+
+/* ===== متغيرات الألوان الإضافية ===== */
+:root {
+    /* ألوان التدرج */
+    --gradient-gold: linear-gradient(135deg, #FFD700, #FFA500);
+    --gradient-silver: linear-gradient(135deg, #C0C0C0, #A0A0A0);
+    --gradient-bronze: linear-gradient(135deg, #CD7F32, #A0522D);
+    
+    /* ألوان الحالة */
+    --info: #17a2b8;
+    --light-blue: #e3f2fd;
+    --light-green: #e8f5e9;
+    --light-yellow: #fff9e6;
+    --light-red: #ffebee;
+    
+    /* ألوان الوسائط الاجتماعية */
+    --facebook: #1877f2;
+    --twitter: #1da1f2;
+    --instagram: #e4405f;
+    --youtube: #ff0000;
+    --linkedin: #0a66c2;
+    
+    /* أحجام الخطوط */
+    --font-xs: 12px;
+    --font-sm: 14px;
+    --font-md: 16px;
+    --font-lg: 18px;
+    --font-xl: 20px;
+    --font-xxl: 24px;
+    
+    /* تباعد */
+    --spacing-xs: 5px;
+    --spacing-sm: 10px;
+    --spacing-md: 15px;
+    --spacing-lg: 20px;
+    --spacing-xl: 30px;
+    --spacing-xxl: 40px;
+}
+
+/* ===== تحسينات عامة ===== */
+::selection {
+    background-color: var(--primary);
+    color: white;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--light);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary);
+}
+
+/* ===== تحسينات النص ===== */
+.text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.text-shadow {
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.text-ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ===== تحسينات البطاقات ===== */
+.card-hover-effect {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-hover-effect:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.card-border-animated {
+    position: relative;
+    overflow: hidden;
+}
+
+.card-border-animated::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border: 2px solid transparent;
+    border-radius: inherit;
+    background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent)) border-box;
+    -webkit-mask: 
+        linear-gradient(#fff 0 0) padding-box, 
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: destination-out;
+    mask-composite: exclude;
+    animation: borderRotate 3s linear infinite;
+}
+
+@keyframes borderRotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ===== تحسينات الأزرار ===== */
+.btn-glow {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-glow::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn-glow:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-3d {
+    box-shadow: 0 4px 0 0 rgba(0,0,0,0.2),
+                0 6px 20px rgba(0,0,0,0.1);
+    transform: translateY(0);
+    transition: all 0.2s;
+}
+
+.btn-3d:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 0 rgba(0,0,0,0.2),
+                0 3px 10px rgba(0,0,0,0.1);
+}
+
+/* ===== تحسينات النماذج ===== */
+.form-floating-label {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.form-floating-label input,
+.form-floating-label textarea,
+.form-floating-label select {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    background: transparent;
+    transition: all 0.3s;
+}
+
+.form-floating-label label {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    color: #999;
+    font-size: 16px;
+    pointer-events: none;
+    transition: all 0.3s;
+    background: white;
+    padding: 0 5px;
+}
+
+.form-floating-label input:focus,
+.form-floating-label textarea:focus,
+.form-floating-label select:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.form-floating-label input:focus + label,
+.form-floating-label textarea:focus + label,
+.form-floating-label select:focus + label,
+.form-floating-label input:not(:placeholder-shown) + label,
+.form-floating-label textarea:not(:placeholder-shown) + label,
+.form-floating-label select:not(:placeholder-shown) + label {
+    top: -10px;
+    right: 10px;
+    font-size: 14px;
+    color: var(--primary);
+}
+
+/* ===== تحسينات الشعار ===== */
+.logo-animated {
+    display: inline-block;
+    position: relative;
+}
+
+.logo-animated::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: var(--gradient-secondary);
+    transition: width 0.3s ease;
+}
+
+.logo-animated:hover::after {
+    width: 100%;
+}
+
+/* ===== تحسينات سلة التسوق ===== */
+.cart-item-animation {
+    animation: cartItemAdd 0.5s ease;
+}
+
+@keyframes cartItemAdd {
+    0% {
+        opacity: 0;
+        transform: translateX(50px) scale(0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+.cart-item-remove {
+    animation: cartItemRemove 0.3s ease forwards;
+}
+
+@keyframes cartItemRemove {
+    0% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+}
+
+/* ===== تحسينات المنتجات ===== */
+.product-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    color: white;
+    z-index: 10;
+}
+
+.product-badge.new {
+    background: var(--gradient-primary);
+}
+
+.product-badge.hot {
+    background: var(--gradient-secondary);
+}
+
+.product-badge.sale {
+    background: var(--gradient-gold);
+}
+
+.product-badge.out-of-stock {
+    background: var(--gradient-silver);
+}
+
+.product-rating {
+    display: flex;
+    gap: 2px;
+    color: #FFD700;
+    margin: 10px 0;
+}
+
+.product-rating i {
+    font-size: 14px;
+}
+
+/* ===== تحسينات التنبيهات ===== */
+.notification-pulse {
+    animation: notificationPulse 2s infinite;
+}
+
+@keyframes notificationPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(42, 127, 98, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(42, 127, 98, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(42, 127, 98, 0);
+    }
+}
+
+/* ===== تحسينات التحميل ===== */
+.loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 3px solid var(--light);
+    border-top: 3px solid var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.skeleton-loading {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s infinite;
+}
+
+@keyframes skeleton-loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* ===== تحسينات التصفية ===== */
+.filter-section {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    margin-bottom: 30px;
+}
+
+.filter-group {
+    margin-bottom: 20px;
+}
+
+.filter-group:last-child {
+    margin-bottom: 0;
+}
+
+.filter-group h4 {
+    color: var(--dark);
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.price-range {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.price-range input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.price-range span {
+    color: #666;
+    font-size: 14px;
+}
+
+/* ===== تحسينات البطاقات الاجتماعية ===== */
+.social-card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: all 0.3s;
+    border: 2px solid transparent;
+}
+
+.social-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+}
+
+.social-card.facebook { border-color: var(--facebook); }
+.social-card.twitter { border-color: var(--twitter); }
+.social-card.instagram { border-color: var(--instagram); }
+.social-card.youtube { border-color: var(--youtube); }
+
+.social-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 24px;
+    color: white;
+}
+
+.facebook .social-icon { background: var(--facebook); }
+.twitter .social-icon { background: var(--twitter); }
+.instagram .social-icon { background: var(--instagram); }
+.youtube .social-icon { background: var(--youtube); }
+
+/* ===== تحسينات الشهادات ===== */
+.testimonial-card {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    position: relative;
+    border: 1px solid #eee;
+}
+
+.testimonial-card::before {
+    content: '"';
+    position: absolute;
+    top: -20px;
+    right: 30px;
+    font-size: 80px;
+    color: var(--primary);
+    opacity: 0.1;
+    font-family: serif;
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.testimonial-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+}
+
+.testimonial-rating {
+    color: #FFD700;
+    margin: 10px 0;
+}
+
+/* ===== تحسينات الشريط الجانبي ===== */
+.sidebar-widget {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border-left: 4px solid var(--primary);
+}
+
+.widget-title {
+    color: var(--dark);
+    margin-bottom: 20px;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.widget-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #eee;
+    margin-right: 10px;
+}
+
+.widget-list {
+    list-style: none;
+    padding: 0;
+}
+
+.widget-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.widget-list li:last-child {
+    border-bottom: none;
+}
+
+.widget-list li a {
+    color: #555;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.widget-list li a:hover {
+    color: var(--primary);
+    transform: translateX(5px);
+}
+
+/* ===== تحسينات الشهادات والتقديرات ===== */
+.badge-certified {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 15px;
+    background: var(--light-green);
+    color: var(--success);
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.badge-award {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 15px;
+    background: var(--light-yellow);
+    color: var(--warning);
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ===== تحسينات متقدمة للهاتف ===== */
+.mobile-menu {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 15px 10px;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+    z-index: 1000;
+    display: none;
+}
+
+.mobile-menu-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #666;
+    font-size: 12px;
+    gap: 5px;
+}
+
+.mobile-menu-item.active {
+    color: var(--primary);
+}
+
+.mobile-menu-item i {
+    font-size: 20px;
+}
+
+@media (max-width: 768px) {
+    .mobile-menu {
+        display: flex;
+    }
+}
+
+/* ===== تحسينات الطباعة ===== */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    
+    .print-only {
+        display: block !important;
+    }
+    
+    body {
+        background: white !important;
+        color: black !important;
+    }
+    
+    .container {
+        width: 100% !important;
+        max-width: none !important;
+        padding: 0 !important;
+    }
+}
+
+/* ===== تأثيرات خاصة بالعيد ===== */
+.festive-decoration {
+    position: relative;
+    overflow: hidden;
+}
+
+.festive-decoration::before {
+    content: '🎉';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    font-size: 30px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.festive-decoration::after {
+    content: '✨';
+    position: absolute;
+    bottom: -10px;
+    right: -10px;
+    font-size: 30px;
+    animation: float 3s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(10deg); }
+}
+
+/* ===== تحسينات الوضع الليلي (مستقبلية) ===== */
+.dark-mode {
+    background: #1a1a1a;
+    color: #ffffff;
+}
+
+.dark-mode .card,
+.dark-mode .form-control,
+.dark-mode .table {
+    background: #2d2d2d;
+    color: #ffffff;
+    border-color: #444;
+}
+
+.dark-mode .btn-secondary {
+    background: #444;
+    color: #ffffff;
+}
+
+/* ===== تحسينات أدوات الوصول ===== */
+.accessibility-tools {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 1000;
+}
+
+.accessibility-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    color: white;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.accessibility-menu {
+    position: absolute;
+    bottom: 60px;
+    left: 0;
+    background: white;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    display: none;
+    width: 200px;
+}
+
+.accessibility-menu.show {
+    display: block;
+}
+
+.accessibility-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+}
+
+.accessibility-option:last-child {
+    border-bottom: none;
+}
+
+/* ===== تحسينات الأدوات ===== */
+.tooltip-custom {
+    position: relative;
+    display: inline-block;
+}
+
+.tooltip-custom::before {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8px 12px;
+    background: var(--dark);
+    color: white;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+    z-index: 1000;
+}
+
+.tooltip-custom:hover::before {
+    opacity: 1;
+    visibility: visible;
+    bottom: calc(100% + 10px);
+}
+
+/* ===== تأثيرات الإقحام ===== */
+.stagger-animation > * {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: staggerIn 0.5s ease forwards;
+}
+
+@keyframes staggerIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stagger-animation > *:nth-child(1) { animation-delay: 0.1s; }
+.stagger-animation > *:nth-child(2) { animation-delay: 0.2s; }
+.stagger-animation > *:nth-child(3) { animation-delay: 0.3s; }
+.stagger-animation > *:nth-child(4) { animation-delay: 0.4s; }
+.stagger-animation > *:nth-child(5) { animation-delay: 0.5s; }
+
+/* ===== تأثيرات المساحة ثلاثية الأبعاد ===== */
+.perspective-3d {
+    perspective: 1000px;
+}
+
+.transform-3d {
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+}
+
+.transform-3d:hover {
+    transform: rotateY(10deg) rotateX(5deg);
+}
+
+/* ===== أنماط الهدايا والعروض ===== */
+.gift-box {
+    position: relative;
+    padding: 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 15px;
+    color: white;
+    overflow: hidden;
+}
+
+.gift-box::before {
+    content: '🎁';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 40px;
+    opacity: 0.2;
+}
+
+.gift-box::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+    animation: shine 3s infinite;
+}
+
+@keyframes shine {
+    0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+/* ===== تحسينات الأداء ===== */
+.will-change {
+    will-change: transform, opacity;
+}
+
+.backface-hidden {
+    backface-visibility: hidden;
+}

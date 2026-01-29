@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - متجر الحنوش</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== إعدادات عامة ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2A7F62;
+            --secondary: #FF6B35;
+            --accent: #4A90E2;
+            --success: #27AE60;
+            --danger: #E74C3C;
+            --dark: #2C3E50;
+            --light: #F8F9FA;
+            --gradient-primary: linear-gradient(135deg, var(--primary), #1ABC9C);
+            --gradient-secondary: linear-gradient(135deg, var(--secondary), #FF8C42);
+            --shadow-lg: 0 20px 60px rgba(0,0,0,0.3);
+            --radius-lg: 20px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Cairo', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* ===== حاوية التسجيل ===== */
+        .login-container {
+            width: 100%;
+            max-width: 450px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            position: relative;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* ===== رأس التسجيل ===== */
+        .login-header {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent 30%,
+                rgba(255, 255, 255, 0.1) 50%,
+                transparent 70%
+            );
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: var(--primary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .logo-text h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .logo-text p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        /* ===== جسم التسجيل ===== */
+        .login-body {
+            padding: 40px 30px;
+        }
+
+        /* ===== الرسائل ===== */
+        .message {
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            display: none;
+        }
+
+        .message-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* ===== نموذج التسجيل ===== */
+        .login-form .form-group {
+            margin-bottom: 25px;
+        }
+
+        .login-form label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+            font-size: 18px;
+        }
+
+        .input-with-icon input {
+            width: 100%;
+            padding: 16px 50px 16px 16px;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: var(--transition);
+            background: white;
+            font-family: inherit;
+        }
+
+        .input-with-icon input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(42, 127, 98, 0.1);
+        }
+
+        /* ===== خيارات إضافية ===== */
+        .login-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .remember-me input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .remember-me span {
+            color: #666;
+            font-size: 14px;
+            user-select: none;
+        }
+
+        .forgot-password {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .forgot-password:hover {
+            color: var(--secondary);
+            text-decoration: underline;
+        }
+
+        /* ===== أزرار ===== */
+        .login-button {
+            width: 100%;
+            padding: 18px;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 4px 15px rgba(42, 127, 98, 0.3);
+        }
+
+        .login-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(42, 127, 98, 0.4);
+        }
+
+        .login-button:active {
+            transform: translateY(-1px);
+        }
+
+        /* ===== ارتباطات إضافية ===== */
+        .login-links {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid #eee;
+            text-align: center;
+        }
+
+        .login-links p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .link-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            background: var(--light);
+            color: var(--dark);
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 2px solid #ddd;
+        }
+
+        .link-button:hover {
+            background: white;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* ===== الفوتر ===== */
+        .login-footer {
+            background: var(--light);
+            padding: 20px 30px;
+            text-align: center;
+            border-top: 1px solid #eee;
+        }
+
+        .login-footer p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* ===== الرسوم المتحركة ===== */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+            20%, 40%, 60%, 80% { transform: translateX(10px); }
+        }
+
+        .shake {
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* ===== التجاوب ===== */
+        @media (max-width: 576px) {
+            .login-container {
+                max-width: 100%;
+            }
+            
+            .login-header {
+                padding: 30px 20px;
+            }
+            
+            .login-body {
+                padding: 30px 20px;
+            }
+            
+            .logo-text h1 {
+                font-size: 24px;
+            }
+            
+            .login-options {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- حاوية التسجيل الرئيسية -->
+    <div class="login-container fade-in">
+        <!-- رأس التسجيل -->
+        <div class="login-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-store"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>متجر الحنوش التجارية</h1>
+                    <p>لوحة تحكم المدير</p>
+                </div>
+            </div>
+            <p style="opacity: 0.9; margin-top: 10px;">من فضلك قم بتسجيل الدخول للوصول إلى لوحة التحكم</p>
+        </div>
+
+        <!-- جسم التسجيل -->
+        <div class="login-body">
+            <!-- رسائل التنبيه -->
+            <div class="message" id="message"></div>
+
+            <!-- نموذج تسجيل الدخول -->
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label for="username">
+                        <i class="fas fa-user"></i>
+                        اسم المستخدم
+                    </label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-user-circle"></i>
+                        <input 
+                            type="text" 
+                            id="username" 
+                            placeholder="أدخل اسم المستخدم"
+                            autocomplete="username"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-lock"></i>
+                        كلمة المرور
+                    </label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-key"></i>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            placeholder="أدخل كلمة المرور"
+                            autocomplete="current-password"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="login-options">
+                    <label class="remember-me">
+                        <input type="checkbox" id="remember">
+                        <span>تذكرني</span>
+                    </label>
+                    <a href="#" class="forgot-password" onclick="showForgotPassword()">
+                        نسيت كلمة المرور؟
+                    </a>
+                </div>
+
+                <button type="submit" class="login-button">
+                    <i class="fas fa-sign-in-alt"></i>
+                    تسجيل الدخول
+                </button>
+            </form>
+
+            <!-- ارتباطات إضافية -->
+            <div class="login-links">
+                <p>أو يمكنك:</p>
+                <a href="index.html" class="link-button">
+                    <i class="fas fa-home"></i>
+                    العودة للمتجر الرئيسي
+                </a>
+            </div>
+        </div>
+
+        <!-- فوتر التسجيل -->
+        <div class="login-footer">
+            <p>© 2024 متجر الحنوش التجارية. جميع الحقوق محفوظة.</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>0936821022</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <span>8 صباحاً - 8 مساءً</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // بيانات تسجيل الدخول
+        const ADMIN_CREDENTIALS = {
+            username: "alaasalman",
+            password: "1994"
+        };
+
+        // التحقق من تسجيل الدخول السابق
+        const isLoggedIn = localStorage.getItem('adminLoggedIn') === 'true';
+        const rememberedUser = localStorage.getItem('rememberedUser');
+
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            // إذا كان هناك مستخدم مذكر
+            if (rememberedUser) {
+                document.getElementById('username').value = rememberedUser;
+                document.getElementById('remember').checked = true;
+            }
+            
+            // إذا كان مسجل دخول بالفعل، توجيه للوحة التحكم
+            if (isLoggedIn) {
+                // التحقق من مدة الجلسة
+                const loginTime = localStorage.getItem('loginTime');
+                if (loginTime) {
+                    const loginDate = new Date(loginTime);
+                    const now = new Date();
+                    const hoursDiff = (now - loginDate) / (1000 * 60 * 60);
+                    
+                    if (hoursDiff < 8) {
+                        window.location.href = 'admin.html';
+                        return;
+                    } else {
+                        // إذا تجاوزت الجلسة 8 ساعات
+                        localStorage.removeItem('adminLoggedIn');
+                        localStorage.removeItem('loginTime');
+                        showMessage('انتهت جلسة العمل. يرجى تسجيل الدخول مرة أخرى.', 'error');
+                    }
+                }
+            }
+            
+            // إعداد مستمع الحدث للنموذج
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+        });
+
+        // معالجة تسجيل الدخول
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            const remember = document.getElementById('remember').checked;
+            
+            // التحقق من بيانات الدخول
+            if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
+                // تسجيل الدخول الناجح
+                loginSuccess(username, remember);
+            } else {
+                // تسجيل الدخول فاشل
+                loginFailed();
+            }
+        }
+
+        // تسجيل الدخول الناجح
+        function loginSuccess(username, remember) {
+            // حفظ حالة تسجيل الدخول
+            localStorage.setItem('adminLoggedIn', 'true');
+            localStorage.setItem('loginTime', new Date().toISOString());
+            localStorage.setItem('lastActivity', new Date().toISOString());
+            
+            // حفظ اسم المستخدم إذا تم اختيار "تذكرني"
+            if (remember) {
+                localStorage.setItem('rememberedUser', username);
+            } else {
+                localStorage.removeItem('rememberedUser');
+            }
+            
+            // تسجيل محاولة تسجيل الدخول الناجحة
+            logLoginAttempt(username, true);
+            
+            // عرض رسالة النجاح
+            showMessage('تم تسجيل الدخول بنجاح! جاري التوجيه...', 'success');
+            
+            // إضافة تأثير للزر
+            const loginButton = document.querySelector('.login-button');
+            loginButton.classList.add('success');
+            
+            // توجيه إلى لوحة التحكم بعد 1.5 ثانية
+            setTimeout(() => {
+                window.location.href = 'admin.html';
+            }, 1500);
+        }
+
+        // تسجيل الدخول الفاشل
+        function loginFailed() {
+            // تسجيل محاولة تسجيل الدخول الفاشلة
+            const username = document.getElementById('username').value.trim();
+            logLoginAttempt(username || 'unknown', false);
+            
+            // عرض رسالة الخطأ
+            showMessage('اسم المستخدم أو كلمة المرور غير صحيحة', 'error');
+            
+            // إضافة تأثير اهتزاز للنموذج
+            const loginForm = document.getElementById('loginForm');
+            loginForm.classList.add('shake');
+            
+            // إزالة تأثير الاهتزاز بعد الانتهاء
+            setTimeout(() => {
+                loginForm.classList.remove('shake');
+            }, 500);
+            
+            // تحويل تركيز لوحة المفاتيح لحقل كلمة المرور
+            document.getElementById('password').focus();
+            document.getElementById('password').value = '';
+            
+            // زيادة عداد المحاولات الفاشلة
+            incrementFailedAttempts();
+            
+            // التحقق من عدد المحاولات الفاشلة
+            checkFailedAttempts();
+        }
+
+        // عرض رسالة
+        function showMessage(text, type) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.textContent = text;
+            messageDiv.className = `message message-${type}`;
+            messageDiv.style.display = 'flex';
+            
+            // إخفاء الرسالة تلقائياً بعد 5 ثواني
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        // تسجيل محاولات تسجيل الدخول
+        function logLoginAttempt(username, success) {
+            const logs = JSON.parse(localStorage.getItem('loginLogs')) || [];
+            
+            logs.unshift({
+                timestamp: new Date().toISOString(),
+                username: username,
+                success: success,
+                ip: 'local',
+                userAgent: navigator.userAgent
+            });
+            
+            // حفظ آخر 100 سجل فقط
+            localStorage.setItem('loginLogs', JSON.stringify(logs.slice(0, 100)));
+        }
+
+        // زيادة عداد المحاولات الفاشلة
+        function incrementFailedAttempts() {
+            let attempts = parseInt(localStorage.getItem('failedLoginAttempts')) || 0;
+            attempts++;
+            localStorage.setItem('failedLoginAttempts', attempts.toString());
+            localStorage.setItem('lastFailedAttempt', new Date().toISOString());
+        }
+
+        // إعادة تعيين عداد المحاولات الفاشلة
+        function resetFailedAttempts() {
+            localStorage.removeItem('failedLoginAttempts');
+            localStorage.removeItem('lastFailedAttempt');
+        }
+
+        // التحقق من عدد المحاولات الفاشلة
+        function checkFailedAttempts() {
+            const attempts = parseInt(localStorage.getItem('failedLoginAttempts')) || 0;
+            
+            if (attempts >= 5) {
+                const lastAttempt = localStorage.getItem('lastFailedAttempt');
+                if (lastAttempt) {
+                    const lastAttemptTime = new Date(lastAttempt);
+                    const now = new Date();
+                    const diffMinutes = (now - lastAttemptTime) / (1000 * 60);
+                    
+                    if (diffMinutes < 15) {
+                        showMessage('تم حظر الدخول مؤقتاً. حاول مرة أخرى بعد 15 دقيقة', 'error');
+                        document.getElementById('loginForm').style.opacity = '0.5';
+                        document.getElementById('loginForm').style.pointerEvents = 'none';
+                        
+                        setTimeout(() => {
+                            resetFailedAttempts();
+                            document.getElementById('loginForm').style.opacity = '1';
+                            document.getElementById('loginForm').style.pointerEvents = 'auto';
+                            showMessage('تم إعادة تفعيل نظام الدخول', 'success');
+                        }, 15 * 60 * 1000);
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        // عرض نافذة نسيت كلمة المرور
+        function showForgotPassword() {
+            const message = `
+                <div style="padding: 20px; text-align: center;">
+                    <h3 style="color: var(--primary); margin-bottom: 15px;">
+                        <i class="fas fa-key"></i> استعادة كلمة المرور
+                    </h3>
+                    <p style="margin-bottom: 20px; color: #666;">
+                        للاستفسار عن كلمة المرور، يرجى التواصل مع الدعم الفني:
+                    </p>
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin-bottom: 20px;">
+                        <p style="margin-bottom: 10px;">
+                            <i class="fas fa-phone"></i>
+                            <strong>الهاتف:</strong> 0936821022
+                        </p>
+                        <p style="margin-bottom: 10px;">
+                            <i class="fab fa-whatsapp"></i>
+                            <strong>واتساب:</strong> 0936821022
+                        </p>
+                        <p>
+                            <i class="fas fa-clock"></i>
+                            <strong>ساعات الدعم:</strong> 8 صباحاً - 8 مساءً
+                        </p>
+                    </div>
+                    <p style="color: #999; font-size: 12px;">
+                        معلومات الدخول الافتراضية:<br>
+                        اسم المستخدم: <strong>alaasalman</strong><br>
+                        كلمة المرور: <strong>1994</strong>
+                    </p>
+                </div>
+            `;
+            
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0,0,0,0.5);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 10000;
+            `;
+            
+            modal.innerHTML = `
+                <div style="background: white; border-radius: 15px; max-width: 400px; width: 90%;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px; border-bottom: 1px solid #eee;">
+                        <h3 style="margin: 0; color: var(--primary);">استعادة كلمة المرور</h3>
+                        <button onclick="this.parentElement.parentElement.parentElement.remove()" 
+                                style="background: none; border: none; color: #666; cursor: pointer; font-size: 20px;">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    ${message}
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+        }
+
+        // إضافة أسلوب للزر عند النجاح
+        const style = document.createElement('style');
+        style.textContent = `
+            .login-button.success {
+                background: var(--success) !important;
+                animation: pulse 0.5s ease;
+            }
+            
+            @keyframes pulse {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.05); }
+                100% { transform: scale(1); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
